@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小红书对标分析 · 7步任务清单</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f5efe1;
+  --cream-deep: #ebe2cc;
+  --paper: #faf6ec;
+  --ink: #1a1f2c;
+  --ink-soft: #3d4453;
+  --ink-faint: #6b7280;
+  --wine: #8b2635;
+  --wine-light: #c94c5e;
+  --gold: #b8893f;
+  --gold-soft: #d4b483;
+  --gold-bright: #e8c987;
+  --teal: #5b9b8a;
+  --rust: #d68e54;
+  --plum: #a17ca8;
+  --sage: #8ba87c;
+  --rose: #c97b91;
+  --rule: #c9bfa6;
+  --done-bg: #e8e2d0;
+  --done-text: #8a8167;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Noto Sans SC", -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  background-image: 
+    radial-gradient(ellipse at top right, rgba(184, 137, 63, 0.06), transparent 50%),
+    radial-gradient(ellipse at bottom left, rgba(139, 38, 53, 0.04), transparent 50%);
+  min-height: 100vh;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 28px 100px;
+}
+
+@media (max-width: 720px) {
+  .wrap { padding: 32px 16px 60px; }
+}
+
+/* ============ Header ============ */
+.masthead {
+  border-top: 4px double var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 16px 0;
+  margin-bottom: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: "Fraunces", serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.masthead .vol { font-style: italic; }
+.masthead .org { font-weight: 600; letter-spacing: 0.15em; }
+
+.hero { margin-bottom: 64px; }
+
+.eyebrow {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  color: var(--wine);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: inline-block;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--wine);
+}
+
+h1 {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 900;
+  font-size: clamp(36px, 5.5vw, 56px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+h1 .accent {
+  color: var(--wine);
+  font-style: italic;
+  font-family: "Fraunces", "Noto Serif SC", serif;
+}
+
+.dek {
+  font-family: "Noto Serif SC", serif;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 640px;
+  border-left: 3px solid var(--gold);
+  padding-left: 18px;
+  font-style: italic;
+}
+
+/* ============ Progress Card ============ */
+.progress-card {
+  margin: 40px 0 56px;
+  padding: 28px 32px;
+  background: linear-gradient(135deg, var(--ink) 0%, #2a3142 100%);
+  color: var(--cream);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--wine), var(--gold), var(--teal));
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.progress-label {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.progress-stats {
+  font-family: "Fraunces", serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: white;
+}
+
+.progress-stats .total {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-weight: 400;
+  font-size: 18px;
+}
+
+.progress-bar-wrap {
+  height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--cream);
+  opacity: 0.7;
+  font-family: "Fraunces", serif;
+  font-style: italic;
+}
+
+.reset-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--cream);
+  padding: 6px 14px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  transition: all 0.2s;
+}
+
+.reset-btn:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+/* ============ Step Card ============ */
+.step {
+  margin-bottom: 32px;
+  background: var(--paper);
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.step:hover {
+  box-shadow: 0 12px 40px rgba(26, 31, 44, 0.08);
+  transform: translateY(-2px);
+}
+
+.step.complete {
+  background: var(--done-bg);
+  opacity: 0.75;
+}
+
+.step.complete .step-title { text-decoration: line-through; opacity: 0.7; }
+.step.complete .step-summary { opacity: 0.6; }
+
+.step-header {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 20px;
+  padding: 24px 28px;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  align-items: center;
+}
+
+.step-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--step-color, var(--gold));
+}
+
+.step-num {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--step-color, var(--gold));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 28px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.step-num .label {
+  position: absolute;
+  bottom: -6px;
+  right: -6px;
+  width: 24px;
+  height: 24px;
+  background: white;
+  color: var(--step-color, var(--gold));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-style: normal;
+  border: 2px solid var(--step-color, var(--gold));
+}
+
+.step.complete .step-num {
+  background: var(--ink-faint);
+}
+
+.step.complete .step-num .label {
+  border-color: var(--ink-faint);
+  color: var(--ink-faint);
+}
+
+.step-info { flex: 1; min-width: 0; }
+
+.step-eyebrow {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--step-color, var(--gold));
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.step-title {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.step-summary {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.step-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.step-time {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.step-time strong {
+  color: var(--step-color, var(--gold));
+  font-weight: 700;
+}
+
+.expand-icon {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+  transition: transform 0.3s ease;
+  background: white;
+}
+
+.step.expanded .expand-icon { transform: rotate(180deg); }
+
+/* ============ Step Body ============ */
+.step-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.step.expanded .step-body {
+  max-height: 4000px;
+}
+
+.body-inner {
+  padding: 0 28px 28px;
+  border-top: 1px dashed var(--rule);
+  margin-top: 0;
+  padding-top: 24px;
+}
+
+.body-section { margin-bottom: 24px; }
+.body-section:last-child { margin-bottom: 0; }
+
+.body-section h4 {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--step-color, var(--gold));
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.body-section h4 .icon {
+  font-size: 18px;
+  font-style: normal;
+}
+
+.body-section p {
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+.body-section p strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.body-section em {
+  font-family: "Noto Serif SC", serif;
+  font-style: italic;
+  color: var(--wine);
+  font-weight: 500;
+}
+
+.body-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.body-section ul li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 8px;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.body-section ul li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  width: 5px;
+  height: 5px;
+  background: var(--step-color, var(--gold));
+  border-radius: 50%;
+}
+
+/* ============ Subtask Checkboxes ============ */
+.subtasks {
+  margin-top: 8px;
+  padding: 16px 20px;
+  background: var(--cream-deep);
+  border-radius: 4px;
+  border-left: 3px solid var(--step-color, var(--gold));
+}
+
+.subtask {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+
+.subtask:not(:last-child) {
+  border-bottom: 1px dashed rgba(0,0,0,0.08);
+}
+
+.subtask-check {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border: 2px solid var(--step-color, var(--gold));
+  border-radius: 4px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  position: relative;
+  margin-top: 1px;
+}
+
+.subtask:hover .subtask-check {
+  background: var(--step-color, var(--gold));
+}
+
+.subtask:hover .subtask-check::after {
+  content: "✓";
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.subtask.done .subtask-check {
+  background: var(--step-color, var(--gold));
+}
+
+.subtask.done .subtask-check::after {
+  content: "✓";
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.subtask-text {
+  flex: 1;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.subtask-text strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.subtask.done .subtask-text {
+  color: var(--ink-faint);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.subtask-tag {
+  display: inline-block;
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-left: 8px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.tag-mcp { background: rgba(91, 155, 138, 0.15); color: var(--teal); }
+.tag-you { background: rgba(139, 38, 53, 0.12); color: var(--wine); }
+.tag-decide { background: rgba(184, 137, 63, 0.18); color: var(--gold); }
+
+/* ============ Output Box ============ */
+.output-box {
+  background: white;
+  border: 1px dashed var(--step-color, var(--gold));
+  border-radius: 4px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.output-box strong { color: var(--ink); }
+
+/* ============ Color variants ============ */
+.step-1 { --step-color: var(--teal); }
+.step-2 { --step-color: var(--rust); }
+.step-3 { --step-color: var(--plum); }
+.step-4 { --step-color: var(--wine); }
+.step-5 { --step-color: var(--gold); }
+.step-6 { --step-color: var(--sage); }
+.step-7 { --step-color: var(--rose); }
+
+/* ============ Time Budget Card ============ */
+.time-budget {
+  margin: 56px 0 0;
+  padding: 32px 36px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+.time-budget h3 {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.time-budget .label {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--wine);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.time-table {
+  margin-top: 20px;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.time-table th {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 12px 16px;
+  text-align: left;
+  font-family: "Noto Serif SC", serif;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.time-table th:not(:first-child) { text-align: right; }
+
+.time-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+
+.time-table td:not(:first-child) {
+  text-align: right;
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.time-table .row-num {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  color: var(--wine);
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.time-table tr.total td {
+  border-bottom: none;
+  border-top: 2px solid var(--ink);
+  font-weight: 700;
+  background: var(--cream-deep);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+/* ============ Tips Box ============ */
+.tips-box {
+  margin-top: 40px;
+  padding: 28px 32px;
+  background: linear-gradient(135deg, rgba(184, 137, 63, 0.1), rgba(184, 137, 63, 0.04));
+  border: 1px solid rgba(184, 137, 63, 0.3);
+  border-radius: 6px;
+  position: relative;
+}
+
+.tips-box::before {
+  content: "⚠";
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  font-size: 32px;
+  color: var(--gold);
+  opacity: 0.4;
+}
+
+.tips-box h3 {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--wine);
+  margin-bottom: 12px;
+}
+
+.tips-box ul li {
+  margin-bottom: 10px;
+  font-size: 14.5px;
+}
+
+/* ============ CTA ============ */
+.cta {
+  margin-top: 48px;
+  padding: 36px 36px;
+  background: linear-gradient(135deg, var(--wine) 0%, var(--wine-light) 100%);
+  color: white;
+  border-radius: 6px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(255,255,255,0.15), transparent 60%);
+}
+
+.cta .inner { position: relative; z-index: 1; }
+
+.cta .label {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.cta h2 {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 700;
+  font-size: 28px;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.cta p {
+  font-size: 15px;
+  opacity: 0.92;
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+.cta .signature {
+  margin-top: 20px;
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--gold-bright);
+  font-weight: 500;
+}
+
+/* ============ Footer ============ */
+footer {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 4px double var(--ink);
+  text-align: center;
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ============ Animations ============ */
+@keyframes celebrateOnce {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.step.just-completed { animation: celebrateOnce 0.5s ease; }
+
+/* ============ Responsive ============ */
+@media (max-width: 720px) {
+  .step-header {
+    grid-template-columns: 48px 1fr 28px;
+    gap: 14px;
+    padding: 18px 20px;
+  }
+  .step-num { width: 44px; height: 44px; font-size: 22px; }
+  .step-title { font-size: 18px; }
+  .step-summary { font-size: 13px; }
+  .step-meta { display: none; }
+  .body-inner { padding: 0 20px 22px; padding-top: 20px; }
+  .progress-card { padding: 20px 22px; }
+  .progress-stats { font-size: 20px; }
+  .cta { padding: 28px 24px; }
+  .cta h2 { font-size: 22px; }
+  .time-budget { padding: 22px 20px; }
+  .time-table { font-size: 13px; }
+  .time-table th, .time-table td { padding: 10px 8px; }
+}
+
+@media (max-width: 480px) {
+  .subtasks { padding: 12px 14px; }
+  .subtask-text { font-size: 13.5px; }
+}
+
+/* Print */
+@media print {
+  body { background: white; }
+  .step { background: white; box-shadow: none; }
+  .step-body { max-height: none !important; }
+  .expand-icon { display: none; }
+  .reset-btn { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <span class="vol">Vol. 02 · 对标分析作战表</span>
+    <span class="org">Xiaohongshu Research · 2026</span>
+  </header>
+
+  <div class="hero">
+    <span class="eyebrow">An Interactive Checklist</span>
+    <h1>小红书对标分析<br><span class="accent">7 步任务清单</span></h1>
+    <p class="dek">跟着这份清单一步一步勾选——每完成一步，进度条就会前进。所有进度自动保存在你的浏览器里，关掉页面再打开还在。</p>
+  </div>
+
+  <!-- Progress Card -->
+  <div class="progress-card">
+    <div class="progress-header">
+      <span class="progress-label">Total Progress · 总进度</span>
+      <div>
+        <span class="progress-stats"><span id="doneCount">0</span><span class="total"> / <span id="totalCount">0</span></span></span>
+        <button class="reset-btn" onclick="resetAll()">重置进度</button>
+      </div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="progress-meta">
+      <span id="percentText">0% Complete</span>
+      <span id="phaseText">Ready to start</span>
+    </div>
+  </div>
+
+  <!-- ============ STEP 1 ============ -->
+  <div class="step step-1" data-step="1">
+    <div class="step-header" onclick="toggleStep(1)">
+      <div class="step-num">1<span class="label">📝</span></div>
+      <div class="step-info">
+        <div class="step-eyebrow">Step One · Keywords</div>
+        <h2 class="step-title">关键词清单</h2>
+        <p class="step-summary">列出 4-6 类、共 20-30 个核心搜索词，决定接下来"搜什么"。</p>
+      </div>
+      <div class="step-meta">
+        <span class="step-time">⏱ <strong>30 分钟</strong></span>
+        <div class="expand-icon">▾</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="body-inner">
+        <div class="body-section">
+          <h4><span class="icon">🎯</span>核心目标</h4>
+          <p>覆盖你赛道的<strong>所有可能搜索路径</strong>——用户怎么搜、同行怎么打标签、算法怎么分类，三个维度都要照顾到。</p>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">📋</span>关键词分层（参考）</h4>
+          <ul>
+            <li><strong>核心词</strong>（直接业务）：海外华人就医 / 国内挂号 / 远程帮父母看病……</li>
+            <li><strong>痛点词</strong>（用户语言）：爸妈生病 / 远程尽孝 / 海外照顾父母……</li>
+            <li><strong>场景词</strong>（具体情境）：父母体检 / 老人看病 / 三甲挂号难……</li>
+            <li><strong>地域词</strong>：在美华人 / 北美华人 / 海外华人……</li>
+            <li><strong>对比词</strong>：美国看病贵 / 国内看病省钱 / 中美医疗对比……</li>
+          </ul>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">✅</span>子任务</h4>
+          <div class="subtasks">
+            <div class="subtask" data-id="s1-1">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">让我列出 6 类、20-30 个候选关键词<span class="subtask-tag tag-decide">需决策</span></div>
+            </div>
+            <div class="subtask" data-id="s1-2">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">勾选认可的、删掉无关的<span class="subtask-tag tag-you">你来做</span></div>
+            </div>
+            <div class="subtask" data-id="s1-3">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">补充我漏掉的（结合你对客户群的了解）<span class="subtask-tag tag-you">你来做</span></div>
+            </div>
+            <div class="subtask" data-id="s1-4">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">最终确认 20-30 个关键词清单<span class="subtask-tag tag-decide">需决策</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">📦</span>产出物</h4>
+          <div class="output-box">一份 <strong>分层关键词表</strong>（5-6 类 × 4-6 个）——这是 MCP 跑搜索的输入材料。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ STEP 2 ============ -->
+  <div class="step step-2" data-step="2">
+    <div class="step-header" onclick="toggleStep(2)">
+      <div class="step-num">2<span class="label">🎯</span></div>
+      <div class="step-info">
+        <div class="step-eyebrow">Step Two · Sample Pool</div>
+        <h2 class="step-title">样本池建立</h2>
+        <p class="step-summary">用 MCP 接口找出 30 个对标账号——5 头部 / 15 中部 / 10 新手。</p>
+      </div>
+      <div class="step-meta">
+        <span class="step-time">⏱ <strong>1 小时</strong></span>
+        <div class="expand-icon">▾</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="body-inner">
+        <div class="body-section">
+          <h4><span class="icon">🎯</span>核心目标</h4>
+          <p>建立<strong>有梯度的对标池</strong>。三档分别看天花板、看近期目标、看从 0 到 1 的方法论。</p>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">📊</span>账号分档</h4>
+          <ul>
+            <li>🥇 <strong>头部 5 个</strong>（10 万+ 粉）：看天花板，了解行业上限</li>
+            <li>🥈 <strong>中部 15 个</strong>（1 万-10 万）：你近期 6-12 个月的目标</li>
+            <li>🥉 <strong>新手 10 个</strong>（1000-5000）：纯方法论的胜利，最值得复制</li>
+          </ul>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">✅</span>子任务</h4>
+          <div class="subtasks">
+            <div class="subtask" data-id="s2-1">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">用 Step 1 的关键词，让 MCP 跑"最热"前 20 条<span class="subtask-tag tag-mcp">MCP 跑</span></div>
+            </div>
+            <div class="subtask" data-id="s2-2">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">提取作者主页信息（粉丝量、简介、定位）<span class="subtask-tag tag-mcp">MCP 跑</span></div>
+            </div>
+            <div class="subtask" data-id="s2-3">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">自动去重，按粉丝量分档<span class="subtask-tag tag-mcp">MCP 跑</span></div>
+            </div>
+            <div class="subtask" data-id="s2-4">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">人工审核：剔除明显不相关的账号<span class="subtask-tag tag-you">你来做</span></div>
+            </div>
+            <div class="subtask" data-id="s2-5">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">补充你已知的同行账号（朋友推荐、自己刷到的）<span class="subtask-tag tag-you">你来做</span></div>
+            </div>
+            <div class="subtask" data-id="s2-6">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">最终锁定 30 个账号清单<span class="subtask-tag tag-decide">需决策</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">📦</span>产出物</h4>
+          <div class="output-box">一份 <strong>30 个账号清单表</strong>，含：账号名 / 粉丝数 / 主页 URL / 简介 / 大致定位。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ STEP 3 ============ -->
+  <div class="step step-3" data-step="3">
+    <div class="step-header" onclick="toggleStep(3)">
+      <div class="step-num">3<span class="label">📊</span></div>
+      <div class="step-info">
+        <div class="step-eyebrow">Step Three · Data Collection</div>
+        <h2 class="step-title">数据采集</h2>
+        <p class="step-summary">抓取 30 账号 × 30 条笔记的完整元数据 ≈ 900 条数据。</p>
+      </div>
+      <div class="step-meta">
+        <span class="step-time">⏱ <strong>1-2 小时</strong></span>
+        <div class="expand-icon">▾</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="body-inner">
+        <div class="body-section">
+          <h4><span class="icon">🎯</span>核心目标</h4>
+          <p>建立<strong>主数据表</strong>。这一步纯体力活，由 MCP 完成，你不用盯着。</p>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">📋</span>抓取字段</h4>
+          <ul>
+            <li>每个账号近 30 条笔记的 <strong>标题、封面、点赞、收藏、评论数</strong></li>
+            <li>每个账号的 <strong>Top 3 爆款</strong>（按互动量排序）</li>
+            <li>每个账号的 <strong>发布频率、内容类型分布</strong></li>
+          </ul>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">✅</span>子任务</h4>
+          <div class="subtasks">
+            <div class="subtask" data-id="s3-1">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">遍历 30 个账号，抓取近 30 条笔记元数据<span class="subtask-tag tag-mcp">MCP 跑</span></div>
+            </div>
+            <div class="subtask" data-id="s3-2">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">按互动量排序，标记每账号的 Top 3 爆款<span class="subtask-tag tag-mcp">MCP 跑</span></div>
+            </div>
+            <div class="subtask" data-id="s3-3">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">计算每账号的爆款率（爆款数 / 总数）<span class="subtask-tag tag-mcp">MCP 跑</span></div>
+            </div>
+            <div class="subtask" data-id="s3-4">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">导出为可读的主数据表（CSV 或 Markdown）<span class="subtask-tag tag-mcp">MCP 跑</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">📦</span>产出物</h4>
+          <div class="output-box">一张 <strong>主数据表</strong>（30 账号 × 30 笔记 = ~900 条数据）+ Top 30 爆款清单。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ STEP 4 ============ -->
+  <div class="step step-4" data-step="4">
+    <div class="step-header" onclick="toggleStep(4)">
+      <div class="step-num">4<span class="label">🔬</span></div>
+      <div class="step-info">
+        <div class="step-eyebrow">Step Four · Deep Decode (核心步骤)</div>
+        <h2 class="step-title">四层拆解</h2>
+        <p class="step-summary">从 900 条里挑 Top 30，按"表层 / 结构 / 策略 / 系统"四层拆。整个流程最值钱的一步。</p>
+      </div>
+      <div class="step-meta">
+        <span class="step-time">⏱ <strong>6-8 小时</strong></span>
+        <div class="expand-icon">▾</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="body-inner">
+        <div class="body-section">
+          <h4><span class="icon">🎯</span>核心目标</h4>
+          <p>从 30 张拆解卡中找出该赛道的<em>隐藏规则</em>——这是你后面所有内容生产的"原矿"。<br><strong>这一步必须你亲自参与，不能完全交给 MCP。</strong></p>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">📐</span>四层拆解框架</h4>
+          <ul>
+            <li><strong>表层</strong>：标题 / 封面 / 时长 / hashtag</li>
+            <li><strong>结构层</strong>：开头 3 秒钩子 / 中段排序 / 结尾收法 / 节奏</li>
+            <li><strong>策略层</strong>：目标用户 / 痛点 / 算法标签 / 变现路径</li>
+            <li><strong>系统层</strong>：账号矩阵分布 / 爆款 vs 平款比例 / 商业化路径</li>
+          </ul>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">✅</span>子任务</h4>
+          <div class="subtasks">
+            <div class="subtask" data-id="s4-1">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">从 900 条筛出 Top 30 爆款（每账号 1 条）<span class="subtask-tag tag-mcp">MCP 跑</span></div>
+            </div>
+            <div class="subtask" data-id="s4-2">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">抓取 Top 30 的完整内容（视频文案/图文文字）<span class="subtask-tag tag-mcp">MCP 跑</span></div>
+            </div>
+            <div class="subtask" data-id="s4-3">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">抓取每条爆款评论区前 20 条高赞评论<span class="subtask-tag tag-mcp">MCP 跑</span></div>
+            </div>
+            <div class="subtask" data-id="s4-4">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">设计统一的"四层拆解卡"模板<span class="subtask-tag tag-decide">需决策</span></div>
+            </div>
+            <div class="subtask" data-id="s4-5">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">逐条精读 Top 30，每条 15-20 分钟<span class="subtask-tag tag-you">你来做</span></div>
+            </div>
+            <div class="subtask" data-id="s4-6">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">每张卡标注"灵感标签"（能学/不学/有问题）<span class="subtask-tag tag-you">你来做</span></div>
+            </div>
+            <div class="subtask" data-id="s4-7">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">输出 30 张完整的拆解卡<span class="subtask-tag tag-decide">需决策</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">📦</span>产出物</h4>
+          <div class="output-box"><strong>30 张爆款拆解卡</strong>——每张包含四层完整分析 + 你的灵感标签。这是后面所有步骤的基础。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ STEP 5 ============ -->
+  <div class="step step-5" data-step="5">
+    <div class="step-header" onclick="toggleStep(5)">
+      <div class="step-num">5<span class="label">✨</span></div>
+      <div class="step-info">
+        <div class="step-eyebrow">Step Five · Pattern Mining</div>
+        <h2 class="step-title">规律提炼</h2>
+        <p class="step-summary">把 30 张卡的元素做频次统计——找出该赛道的"内容公式手册"。</p>
+      </div>
+      <div class="step-meta">
+        <span class="step-time">⏱ <strong>2-3 小时</strong></span>
+        <div class="expand-icon">▾</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="body-inner">
+        <div class="body-section">
+          <h4><span class="icon">🎯</span>核心目标</h4>
+          <p>把 Step 4 的<strong>个案观察</strong>升级成<strong>可复用的公式</strong>——公式能生产 100 条内容，单个爆款只是一次实现。</p>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">📐</span>要提炼的 6 类公式</h4>
+          <ul>
+            <li><strong>标题公式</strong>（3-5 个最高频结构）</li>
+            <li><strong>封面公式</strong>（视觉元素 + 字体规律）</li>
+            <li><strong>开头公式</strong>（前 3 秒钩子套路）</li>
+            <li><strong>节奏公式</strong>（视频时长分布、信息密度）</li>
+            <li><strong>引流公式</strong>（钩子词 + 私信暗号规律）</li>
+            <li><strong>标签公式</strong>（高频 hashtag 组合）</li>
+          </ul>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">✅</span>子任务</h4>
+          <div class="subtasks">
+            <div class="subtask" data-id="s5-1">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">对 Top 30 做关键词频次分析<span class="subtask-tag tag-mcp">MCP 跑</span></div>
+            </div>
+            <div class="subtask" data-id="s5-2">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">提取标题中重复出现的模板词<span class="subtask-tag tag-mcp">MCP 跑</span></div>
+            </div>
+            <div class="subtask" data-id="s5-3">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">统计 emoji、hashtag、配文长度规律<span class="subtask-tag tag-mcp">MCP 跑</span></div>
+            </div>
+            <div class="subtask" data-id="s5-4">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">从评论区识别"高频痛点词"<span class="subtask-tag tag-mcp">MCP 跑</span></div>
+            </div>
+            <div class="subtask" data-id="s5-5">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">人工 review：哪些是必用、哪些是可选<span class="subtask-tag tag-decide">需决策</span></div>
+            </div>
+            <div class="subtask" data-id="s5-6">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">输出"内容公式手册"v1.0<span class="subtask-tag tag-decide">需决策</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">📦</span>产出物</h4>
+          <div class="output-box">一份 <strong>『内容公式手册』</strong>——你赛道的标准操作指南，6 类公式齐全。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ STEP 6 ============ -->
+  <div class="step step-6" data-step="6">
+    <div class="step-header" onclick="toggleStep(6)">
+      <div class="step-num">6<span class="label">🎨</span></div>
+      <div class="step-info">
+        <div class="step-eyebrow">Step Six · Differentiation</div>
+        <h2 class="step-title">差异化定位</h2>
+        <p class="step-summary">市场空位分析——大家都在做什么、都没做什么。这一步是你账号的"灵魂"。</p>
+      </div>
+      <div class="step-meta">
+        <span class="step-time">⏱ <strong>1-2 小时</strong></span>
+        <div class="expand-icon">▾</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="body-inner">
+        <div class="body-section">
+          <h4><span class="icon">🎯</span>核心目标</h4>
+          <p>不是做得比别人好，是<em>做别人没做的</em>——找到属于你的差异化空位。</p>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">❓</span>要回答的 5 个问题</h4>
+          <ul>
+            <li>同行最密集的内容是什么？（红海，避开）</li>
+            <li>同行没人做的内容是什么？（蓝海，机会）</li>
+            <li>同行做得不好的内容是什么？（升级机会）</li>
+            <li>你的独特资源能撬动什么？（波士顿地理 + 国内医院人脉）</li>
+            <li>你的差异化标签该是什么？</li>
+          </ul>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">✅</span>子任务</h4>
+          <div class="subtasks">
+            <div class="subtask" data-id="s6-1">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">把 30 个对标的内容主题做聚类<span class="subtask-tag tag-mcp">MCP 辅助</span></div>
+            </div>
+            <div class="subtask" data-id="s6-2">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">识别"红海主题"（同行扎堆）<span class="subtask-tag tag-you">你来做</span></div>
+            </div>
+            <div class="subtask" data-id="s6-3">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">识别"蓝海主题"（无人深耕）<span class="subtask-tag tag-you">你来做</span></div>
+            </div>
+            <div class="subtask" data-id="s6-4">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">列出你的独特资源清单<span class="subtask-tag tag-you">你来做</span></div>
+            </div>
+            <div class="subtask" data-id="s6-5">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">确定 1-2 个核心差异化标签<span class="subtask-tag tag-decide">关键决策</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">📦</span>产出物</h4>
+          <div class="output-box">一份 <strong>『差异化定位报告』</strong>——一句话定义你的账号"独有"标签。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ STEP 7 ============ -->
+  <div class="step step-7" data-step="7">
+    <div class="step-header" onclick="toggleStep(7)">
+      <div class="step-num">7<span class="label">🚀</span></div>
+      <div class="step-info">
+        <div class="step-eyebrow">Step Seven · Content Arsenal</div>
+        <h2 class="step-title">内容弹药库</h2>
+        <p class="step-summary">把前 6 步全部产出转化成你自己的弹药——30 选题 + 5 模板 + 30 天日历。</p>
+      </div>
+      <div class="step-meta">
+        <span class="step-time">⏱ <strong>3-4 小时</strong></span>
+        <div class="expand-icon">▾</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="body-inner">
+        <div class="body-section">
+          <h4><span class="icon">🎯</span>核心目标</h4>
+          <p>从"知道"到"能做"——一份能让你<strong>未来 3 个月不愁选题</strong>的内容弹药库。</p>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">📦</span>三大产出</h4>
+          <ul>
+            <li><strong>30 个选题清单</strong>——按公式生成，可直接拍 3 个月</li>
+            <li><strong>5 个标准模板</strong>——口播脚本 / 图文笔记 / 封面 / 标题 / 引流话术</li>
+            <li><strong>30 天内容日历</strong>——每天发什么，按节奏排好</li>
+          </ul>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">✅</span>子任务</h4>
+          <div class="subtasks">
+            <div class="subtask" data-id="s7-1">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">基于公式手册 + 差异化标签生成 30 选题<span class="subtask-tag tag-mcp">MCP 辅助</span></div>
+            </div>
+            <div class="subtask" data-id="s7-2">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">人工筛选 / 调整选题（你的 sense 最重要）<span class="subtask-tag tag-you">你来做</span></div>
+            </div>
+            <div class="subtask" data-id="s7-3">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">设计 5 个标准模板<span class="subtask-tag tag-decide">需决策</span></div>
+            </div>
+            <div class="subtask" data-id="s7-4">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">把 30 选题排进 30 天内容日历<span class="subtask-tag tag-decide">需决策</span></div>
+            </div>
+            <div class="subtask" data-id="s7-5">
+              <div class="subtask-check"></div>
+              <div class="subtask-text">输出最终的『启动内容库 v1.0』<span class="subtask-tag tag-decide">里程碑</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="body-section">
+          <h4><span class="icon">📦</span>产出物</h4>
+          <div class="output-box"><strong>『启动内容库 v1.0』</strong>——你前 3 个月的全部弹药。从这一步开始，进入"拍 → 发 → 调整"的实操循环。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Time Budget ============ -->
+  <div class="time-budget">
+    <span class="label">Total Time Budget</span>
+    <h3>时间预算总表</h3>
+    <table class="time-table">
+      <thead>
+        <tr><th>Step</th><th>你的时间</th><th>MCP 时间</th><th>累计</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="row-num">01</span>关键词清单</td><td>30 min</td><td>—</td><td>0.5h</td></tr>
+        <tr><td><span class="row-num">02</span>样本池建立</td><td>1 h</td><td>1 h</td><td>1.5h</td></tr>
+        <tr><td><span class="row-num">03</span>数据采集</td><td>0</td><td>1-2 h</td><td>1.5h</td></tr>
+        <tr><td><span class="row-num">04</span>四层拆解</td><td><strong>6-8 h</strong></td><td>1 h</td><td>8-10h</td></tr>
+        <tr><td><span class="row-num">05</span>规律提炼</td><td>2-3 h</td><td>30 min</td><td>11-13h</td></tr>
+        <tr><td><span class="row-num">06</span>差异化定位</td><td>1-2 h</td><td>—</td><td>13-15h</td></tr>
+        <tr><td><span class="row-num">07</span>内容弹药库</td><td>3-4 h</td><td>1 h</td><td>17-20h</td></tr>
+        <tr class="total"><td>合计</td><td>14-19 h</td><td>5-6 h</td><td><strong>17-20 h</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ Tips ============ -->
+  <div class="tips-box">
+    <h3>关键提醒</h3>
+    <ul>
+      <li><strong>这 7 步不是线性的</strong>——是带反馈的。Step 4 和 6 经常需要回头补样本，留出迭代空间。</li>
+      <li><strong>Step 4 是耗时最大、价值最高的一步</strong>——其他步骤可以快，这一步必须慢。</li>
+      <li><strong>慢就是快</strong>——拆 1 条爆款比刷 100 条爆款有用 100 倍。</li>
+      <li><strong>3 天集中做，胜过 3 个月零散刷</strong>——别拖。</li>
+      <li><strong>每完成一步做一次小复盘</strong>——避免方向偏了一直跑下去。</li>
+    </ul>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="inner">
+      <span class="label">Ready to Start</span>
+      <h2>从 Step 1 · 关键词清单开始</h2>
+      <p>跟我说"开始 Step 1"，我立刻给你列出 6 类、20-30 个候选关键词。<br>每完成一步在这里勾上对应任务——进度条会陪你一路推到底。</p>
+      <div class="signature">— 你的产品军师</div>
+    </div>
+  </div>
+
+  <footer>
+    Interactive Checklist · Saved Locally · Last Updated 2026
+  </footer>
+
+</div>
+
+<script>
+const STORAGE_KEY = 'xhs-research-checklist-v1';
+const EXPAND_KEY = 'xhs-research-expanded-v1';
+
+// Load saved state
+let state = {};
+let expandedSteps = new Set();
+
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) state = JSON.parse(saved);
+  const exp = localStorage.getItem(EXPAND_KEY);
+  if (exp) expandedSteps = new Set(JSON.parse(exp));
+} catch (e) { state = {}; }
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    localStorage.setItem(EXPAND_KEY, JSON.stringify([...expandedSteps]));
+  } catch (e) {}
+}
+
+function toggleStep(stepNum) {
+  const step = document.querySelector(`.step[data-step="${stepNum}"]`);
+  step.classList.toggle('expanded');
+  if (step.classList.contains('expanded')) {
+    expandedSteps.add(stepNum);
+  } else {
+    expandedSteps.delete(stepNum);
+  }
+  saveState();
+}
+
+function updateProgress() {
+  const allSubtasks = document.querySelectorAll('.subtask');
+  const doneCount = document.querySelectorAll('.subtask.done').length;
+  const total = allSubtasks.length;
+  const percent = total ? Math.round((doneCount / total) * 100) : 0;
+  
+  document.getElementById('doneCount').textContent = doneCount;
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('progressBar').style.width = percent + '%';
+  document.getElementById('percentText').textContent = percent + '% Complete';
+  
+  // Phase text
+  const phaseEl = document.getElementById('phaseText');
+  if (percent === 0) phaseEl.textContent = 'Ready to start · 准备出发';
+  else if (percent < 25) phaseEl.textContent = 'Phase 1 · 关键词与样本';
+  else if (percent < 50) phaseEl.textContent = 'Phase 2 · 数据采集与拆解';
+  else if (percent < 75) phaseEl.textContent = 'Phase 3 · 提炼公式';
+  else if (percent < 100) phaseEl.textContent = 'Phase 4 · 内容弹药';
+  else phaseEl.textContent = '🎉 全部完成！进入实操循环';
+  
+  // Update step completion
+  document.querySelectorAll('.step').forEach(step => {
+    const subs = step.querySelectorAll('.subtask');
+    const dones = step.querySelectorAll('.subtask.done');
+    if (subs.length > 0 && subs.length === dones.length) {
+      if (!step.classList.contains('complete')) {
+        step.classList.add('complete', 'just-completed');
+        setTimeout(() => step.classList.remove('just-completed'), 600);
+      }
+    } else {
+      step.classList.remove('complete');
+    }
+  });
+}
+
+function setupSubtasks() {
+  document.querySelectorAll('.subtask').forEach(task => {
+    const id = task.dataset.id;
+    if (state[id]) task.classList.add('done');
+    
+    task.addEventListener('click', (e) => {
+      e.stopPropagation();
+      task.classList.toggle('done');
+      state[id] = task.classList.contains('done');
+      saveState();
+      updateProgress();
+    });
+  });
+}
+
+function setupExpanded() {
+  expandedSteps.forEach(num => {
+    const step = document.querySelector(`.step[data-step="${num}"]`);
+    if (step) step.classList.add('expanded');
+  });
+}
+
+function resetAll() {
+  if (!confirm('确定要重置所有进度吗？这会清空你勾选的所有任务。')) return;
+  state = {};
+  expandedSteps = new Set();
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(EXPAND_KEY);
+  document.querySelectorAll('.subtask.done').forEach(t => t.classList.remove('done'));
+  document.querySelectorAll('.step.expanded').forEach(s => s.classList.remove('expanded'));
+  document.querySelectorAll('.step.complete').forEach(s => s.classList.remove('complete'));
+  updateProgress();
+}
+
+// Init
+setupSubtasks();
+setupExpanded();
+updateProgress();
+
+// Auto-expand Step 1 on first visit
+if (Object.keys(state).length === 0 && expandedSteps.size === 0) {
+  setTimeout(() => {
+    const step1 = document.querySelector('.step[data-step="1"]');
+    step1.classList.add('expanded');
+    expandedSteps.add(1);
+    saveState();
+  }, 600);
+}
+</script>
+
+</body>
+</html>
